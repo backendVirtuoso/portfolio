@@ -5,7 +5,7 @@ export const projects: Project[] = [
     id: "todak-todak",
     title: "토닥토닥 (Todak-Todak)",
     description: "하루 두 번, 따뜻한 감성의 글귀를 이메일로 전달하는 구독 서비스입니다. Passwordless Magic Link 인증, Kafka 기반 이메일 배치 발송, Claude AI 글귀 생성을 갖춘 풀스택 프로젝트입니다.",
-    period: "2026.03.21 - 2026.03.26",
+    period: "2026.03.21 - 2026.04.10",
     team: "개인 프로젝트",
     tech: ["Spring Boot 4.0", "Java 21", "MySQL 8.0", "Redis 7", "Apache Kafka", "Claude API", "Spring Batch", "JWT", "Next.js 15", "TypeScript", "Tailwind CSS v4", "Axios", "Recharts"],
     github: "https://github.com/ha018/ongi-be",
@@ -101,67 +101,201 @@ export const projects: Project[] = [
       ],
     },
   },
-  // {
-  //   id: "chzzk-clone",
-  //   title: "CHZZK 클론 코딩",
-  //   description: "네이버 CHZZK 라이브 스트리밍 플랫폼의 UI/UX를 클론한 풀스택 프로젝트입니다. Spring Boot 백엔드로 YouTube Data API v3 데이터를 수집·저장하고, Next.js 15 프론트엔드로 CHZZK 스타일의 13개 페이지를 구현했습니다.",
-  //   period: "2026.01.07 - 2026.03.09",
-  //   team: "개인 프로젝트",
-  //   tech: ["Next.js 15", "React 19", "TypeScript 5", "Tailwind CSS v4", "Spring Boot 3.5", "Java 21", "MariaDB", "Spring Batch", "YouTube Data API v3", "JPA/Hibernate", "WebClient"],
-  //   github: "https://github.com/ha018/chzzk-clone-be",
-  //   demo: "https://chzzk-clone-phi.vercel.app",
-  //   category: "personal",
-  //   details: {
-  //     service: "YouTube Data API v3로 채널·영상·댓글 데이터를 수집하여 CHZZK 스타일 UI로 서빙하는 풀스택 클론 서비스",
-  //     highlights: [
-  //       "Spring Batch + 6시간 주기 Cron으로 YouTube PlaylistItems/Videos/CommentThreads API 자동 동기화 파이프라인 구축 (청크 크기 100)",
-  //       "IntersectionObserver Web API만으로 무한 스크롤 구현 — pageInfo.last 플래그로 마지막 페이지 감지, 외부 라이브러리 미사용",
-  //       "SSR(홈 페이지 SEO·초기 로딩) + CSR(라이브·클립·검색 인터랙티브 필터) 혼합 렌더링 전략 적용",
-  //       "다크/라이트 테마 FOUC 방지를 위해 루트 레이아웃 <script> 태그로 렌더링 전 테마 선적용, html.theme_dark 클래스 토글",
-  //       "WebClient 16MB 버퍼·30초 타임아웃 설정, 비동기 논블로킹으로 YouTube API 50건 배치 요청 처리",
-  //       "채널/영상/댓글 3개 테이블에 7개 인덱스(복합 인덱스 포함)로 채널별 최신 영상 조회 최적화",
-  //     ],
-  //     problems: [
-  //       {
-  //         title: "YouTube API 반복 호출로 인한 속도와 할당량 문제",
-  //         details: [
-  //           "채널 등록 시 PlaylistItems(페이지네이션), Videos(50건 배치), CommentThreads API를 순차 호출해야 하는 복잡한 수집 파이프라인",
-  //           "API 할당량(quota) 소진 위험과 대량 데이터 처리 시 타임아웃 위험",
-  //         ],
-  //       },
-  //       {
-  //         title: "동적 Next.js 환경에서 다크모드 FOUC(Flash of Unstyled Content)",
-  //         details: [
-  //           "hydration 전 테마를 모르는 상태로 렌더링되어 흰 화면 깜빡임 발생",
-  //           "Context Provider는 클라이언트에서만 작동하여 서버 렌더링 시 기본값 노출",
-  //         ],
-  //       },
-  //     ],
-  //     solutions: [
-  //       {
-  //         title: "Spring Batch 청크 처리 + 배치 API 호출로 수집 최적화",
-  //         details: [
-  //           "청크 크기 100으로 DB 저장, YouTube Videos API 50건 배치 요청으로 API 호출 수 최소화",
-  //           "중복 YouTube ID 감지로 기존 데이터는 건너뛰어 증분 동기화 구현",
-  //           "WebClient 비동기 논블로킹으로 I/O 대기 없이 여러 API 요청 처리",
-  //         ],
-  //       },
-  //       {
-  //         title: "루트 레이아웃 인라인 스크립트로 테마 선적용",
-  //         details: [
-  //           "Next.js 루트 layout.tsx의 <script>에서 localStorage 값을 읽어 hydration 전 html 클래스 설정",
-  //           "CSS Custom Properties를 html.theme_dark 클래스로 분기하여 JS 없이 테마 전환",
-  //         ],
-  //       },
-  //     ],
-  //     results: [
-  //       "13개 페이지(홈·라이브·클립·카테고리·채널·검색 등) CHZZK UI 구현",
-  //       "Spring Batch 6시간 주기 자동 동기화로 운영 중 수동 개입 없이 최신 데이터 유지",
-  //       "SSR + CSR 혼합 전략으로 홈 페이지 SEO와 인터랙티브 필터 페이지 UX 동시 달성",
-  //       "REST API 4개 컨트롤러, Swagger UI 문서화 완성",
-  //     ],
-  //   },
-  // },
+  {
+    id: "artwatch",
+    title: "ArtWatch",
+    description: "pixiv와 X의 작가 계정을 주기적으로 확인해 새로 올라온 이미지를 한곳에 모아 보여 주는 개인용 관리 사이트입니다. FastAPI 수집 서버와 Next.js 화면으로 구성했고 개인 PC에서 상시 실행합니다.",
+    period: "2026.11.09 - 2026.11.29",
+    team: "개인 프로젝트",
+    tech: ["FastAPI", "Python", "SQLModel", "SQLite", "APScheduler", "Scrapling", "Next.js 16", "React 19", "TypeScript", "TanStack Query", "Tailwind CSS v4", "shadcn/ui", "GitHub Actions"],
+    github: "#",
+    demo: "#",
+    category: "personal",
+    details: {
+      service: "등록한 작가 계정을 정해진 주기로 확인해 새 글을 모으고, 원본 이미지 저장까지 처리하는 1인용 관리 사이트",
+      highlights: [
+        "계정마다 다음 확인 시각을 DB에 저장하고 5초마다 밀린 순서대로 처리해, 재시작하거나 절전에서 깨어나도 이어서 수집",
+        "플랫폼별 요청 한도와 로그인 쿠키 거부를 감지해 해당 플랫폼만 멈추고, 풀리면 밀린 계정부터 재개",
+        "BaseScraper 인터페이스로 pixiv(HTTP)와 X(브라우저)의 수집 방식 차이를 숨김",
+        "썸네일과 원본 저장이 같은 내려받기 경로를 쓰고, 동시에 같은 주소를 요청해도 한 번만 받아 디스크에 캐시(최대 2GB)",
+        "GitHub Actions로 push와 PR마다 백엔드 pytest와 프론트 타입 검사·린트·빌드를 실행",
+      ],
+      images: {
+        erd: "/images/projects/artwatch-erd.png",
+        architecture: "/images/projects/artwatch-architecture.png",
+        extra: [
+          {
+            title: "백엔드 구조",
+            src: "/images/projects/artwatch-backend-structure.png",
+            caption: "모든 요청은 AuthMiddleware를 먼저 지납니다. 라우터는 얇게 두고 수집 순서, 요청 한도, 이미지 처리는 서비스에 모았으며, 플랫폼 차이는 BaseScraper 구현으로 감췄습니다.",
+          },
+          {
+            title: "프론트엔드 구조",
+            src: "/images/projects/artwatch-frontend-structure.png",
+            caption: "화면과 컴포넌트는 서버 데이터를 직접 다루지 않고 TanStack Query 훅을 씁니다. 로그인 전에는 LoginGate가 화면을 막고, API 요청은 Next rewrites를 거쳐 FastAPI로 갑니다.",
+          },
+          {
+            title: "계정 하나를 수집하는 흐름",
+            src: "/images/projects/artwatch-collect-flow.png",
+            caption: "받은 글은 실패하더라도 저장한 뒤 결과에 따라 다음 확인 시각을 정합니다. 요청 한도에 걸리거나 쿠키가 연속 2번 거부되면 그 플랫폼을 멈추고, 풀리면 밀린 순서대로 이어갑니다.",
+          },
+          {
+            title: "이미지 보기와 원본 저장 흐름",
+            src: "/images/projects/artwatch-image-flow.png",
+            caption: "썸네일과 원본 저장이 같은 내려받기 경로를 씁니다. 허용한 이미지 호스트만 받고, 같은 주소를 동시에 요청해도 한 번만 내려받아 디스크에 캐시합니다.",
+          },
+          {
+            title: "실행 환경과 CI",
+            src: "/images/projects/artwatch-deployment-ci.png",
+            caption: "개인 PC에서 pm2로 상시 실행합니다. FastAPI는 로컬 주소에만 열고 외부 기기는 Next를 거쳐 들어옵니다. GitHub Actions는 push와 PR마다 테스트와 빌드를 확인하며, 배포는 하지 않습니다.",
+          },
+        ],
+      },
+      problems: [
+        {
+          title: "중단과 요청 한도가 잦은 수집 환경",
+          details: [
+            "개인 PC라서 절전이나 재시작으로 수집이 끊기고, 메모리에만 둔 순서는 사라짐",
+            "플랫폼마다 요청 한도와 로그인 조건이 달라, 한 곳이 막혔을 때 다른 플랫폼까지 멈추면 안 됨",
+          ],
+        },
+        {
+          title: "외부 이미지 중계의 안전성과 중복 다운로드",
+          details: [
+            "주소를 받아 대신 내려받는 구조는 임의 서버로 요청을 보내는 SSRF 위험이 있음",
+            "같은 이미지를 동시에 요청하면 외부 서버에 중복 요청이 발생",
+          ],
+        },
+      ],
+      solutions: [
+        {
+          title: "DB에 저장한 확인 시각 기반 스케줄러",
+          details: [
+            "Account.next_check_at을 기준으로 5초마다 밀린 계정을 골라 처리하고, 다음 확인 시각에 ±10% 편차를 적용",
+            "PlatformQuota에 플랫폼별 멈춤 상태를 저장하고, 오류가 이어진 계정은 간격을 최대 6시간까지 늘림",
+            "중간에 끊겨도 그때까지 받은 글은 먼저 저장",
+          ],
+        },
+        {
+          title: "허용 목록과 주소별 잠금을 둔 이미지 내려받기",
+          details: [
+            "허용한 HTTPS 이미지 호스트만 받고 파일 크기를 100MB로 제한",
+            "주소별 asyncio.Lock으로 같은 이미지의 중복 요청을 합치고, 캐시는 마지막 사용 시각 기준으로 정리",
+            "원본은 임시 파일에 쓴 뒤 교체해 저장하고, JPEG와 PNG에는 출처를 메타데이터로 기록",
+          ],
+        },
+      ],
+      results: [
+        "재시작과 절전 이후에도 밀린 순서대로 이어지는 수집 구조 완성",
+        "FastAPI는 로컬 주소에만 열고 Next를 거쳐 접속하게 해 외부 노출을 줄임",
+        "백엔드 테스트 140개와 프론트 검사를 CI에서 자동 실행",
+        "SQLite 일일 백업을 최근 14개까지 보관",
+      ],
+    },
+  },
+  {
+    id: "chzzk-clone",
+    title: "CHZZK 클론 코딩",
+    description: "CHZZK의 화면 구성을 참고해 만든 풀스택 클론 프로젝트입니다. Spring Boot가 YouTube Data API v3 데이터를 주기적으로 모아 저장하고, Next.js 15 화면은 저장된 데이터를 조회합니다.",
+    period: "2026.01.07 - 2026.04.06",
+    team: "개인 프로젝트",
+    tech: ["Spring Boot 3.5", "Java 21", "Spring Batch", "JPA/Hibernate", "MariaDB", "YouTube Data API v3", "WebClient", "Next.js 15", "React 19", "TypeScript 5", "Tailwind CSS v4"],
+    github: "#",
+    demo: "https://chzzk-clone-phi.vercel.app",
+    category: "personal",
+    details: {
+      service: "YouTube Data API v3로 채널·영상·댓글 데이터를 수집해 CHZZK 스타일 화면으로 보여 주는 풀스택 클론 서비스",
+      highlights: [
+        "Spring Batch와 6시간 주기 cron으로 채널 정보, 영상, 댓글을 차례로 수집하는 동기화 파이프라인 구축",
+        "DB에 없는 영상만 골라 상세 정보를 50개씩 묶어 조회해 YouTube API 호출 수를 줄임",
+        "영상·댓글 배치에 skip 정책(채널 10개, 영상 50개)을 두어 일부 오류가 전체 동기화를 멈추지 않게 처리",
+        "IntersectionObserver만으로 무한 스크롤을 구현하고 외부 라이브러리를 쓰지 않음",
+        "홈은 서버에서, 나머지 화면은 브라우저에서 API를 호출하도록 렌더링 방식을 나눔",
+        "루트 레이아웃의 인라인 스크립트로 테마를 먼저 적용해 다크 모드 깜빡임을 방지",
+      ],
+      images: {
+        erd: "/images/projects/chzzk-erd.png",
+        architecture: "/images/projects/chzzk-architecture.png",
+        extra: [
+          {
+            title: "백엔드 구조",
+            src: "/images/projects/chzzk-backend-structure.png",
+            caption: "HTTP 요청과 cron이 각각 컨트롤러와 스케줄러로 들어옵니다. 배치는 Reader, Processor, Writer로 나누고, YouTube 호출은 YoutubeApiClient 한 곳에 모았습니다.",
+          },
+          {
+            title: "프론트엔드 구조",
+            src: "/images/projects/chzzk-frontend-structure.png",
+            caption: "MainLayout이 테마, 사이드바, 푸터 상태를 Context로 감싸고 모든 화면이 같은 틀을 씁니다. 실제 데이터 화면은 lib/api를, 카테고리와 편성표 화면은 고정 데이터를 씁니다.",
+          },
+          {
+            title: "YouTube 데이터 동기화 전체 흐름",
+            src: "/images/projects/chzzk-sync-flow.png",
+            caption: "6시간마다 또는 관리 API로 시작합니다. 이미 영상 배치가 돌고 있으면 새로 시작하지 않고, 채널 정보를 먼저 갱신한 뒤 영상 배치와 댓글 배치를 차례로 실행합니다.",
+          },
+          {
+            title: "영상 배치 처리 흐름",
+            src: "/images/projects/chzzk-video-batch.png",
+            caption: "채널 하나를 한 청크로 처리합니다. 최근 영상 50개 중 DB에 없는 것만 상세 정보를 묶어서 조회해 API 호출을 줄이고, 목록 조회에서 오류가 난 채널은 10개까지 건너뜁니다.",
+          },
+          {
+            title: "댓글 배치 처리 흐름",
+            src: "/images/projects/chzzk-comment-batch.png",
+            caption: "영상마다 댓글 스레드를 최대 1,000개까지 읽습니다. 스레드에 담긴 답글보다 실제 답글이 많으면 전체 답글을 따로 조회하고, 그 조회가 실패하면 담긴 답글만 씁니다.",
+          },
+        ],
+      },
+      problems: [
+        {
+          title: "YouTube API 반복 호출로 인한 속도와 할당량 문제",
+          details: [
+            "재생목록, 영상 상세, 댓글 API를 차례로 호출해야 해 채널이 늘수록 호출량이 빠르게 증가",
+            "이미 저장한 영상까지 다시 조회하면 할당량을 낭비",
+          ],
+        },
+        {
+          title: "일부 오류로 전체 동기화가 중단되는 문제",
+          details: [
+            "댓글이 꺼진 영상이나 조회에 실패한 채널 하나가 배치 전체를 실패시킬 수 있음",
+            "정기 실행과 수동 실행이 겹치면 같은 데이터를 중복 처리",
+          ],
+        },
+        {
+          title: "다크 모드 화면 깜빡임(FOUC)",
+          details: [
+            "서버 렌더링 시점에는 사용자의 테마를 알 수 없어 흰 화면이 먼저 보임",
+          ],
+        },
+      ],
+      solutions: [
+        {
+          title: "새 항목만 조회하는 증분 동기화",
+          details: [
+            "저장된 YouTube ID를 Set으로 읽어 새 영상과 댓글만 처리",
+            "영상 상세 정보는 videos.list로 50개씩 묶어 조회하고 채널마다 1초 간격을 둠",
+            "YouTube ID에 UNIQUE를 두어 중복 저장을 DB에서도 방지",
+          ],
+        },
+        {
+          title: "작은 청크와 skip 정책",
+          details: [
+            "채널 하나, 영상 하나를 한 청크로 처리해 실패 범위를 줄이고 오류 항목은 건너뜀",
+            "이미 영상 배치가 실행 중이면 cron은 건너뛰고 수동 실행 API는 409로 응답",
+          ],
+        },
+        {
+          title: "루트 레이아웃 인라인 스크립트로 테마 선적용",
+          details: [
+            "hydration 전에 저장된 테마를 읽어 html 클래스를 설정하고, CSS 변수로 테마를 전환",
+          ],
+        },
+      ],
+      results: [
+        "6시간 주기 자동 동기화와 수동 실행 API를 갖춘 수집 파이프라인 완성",
+        "채널·영상·댓글 3개 테이블과 4개 REST 컨트롤러 구성",
+        "홈, 라이브, 클립, 카테고리, 채널, 검색 등 12개 라우트 구현",
+      ],
+    },
+  },
   {
     id: "portfolio-website",
     title: "개인 포트폴리오 웹 사이트 구축",
@@ -197,7 +331,7 @@ export const projects: Project[] = [
           {
             title: "정적 페이지 생성 흐름",
             src: "/images/projects/portfolio-static-generation-flow.png",
-            caption: "빌드할 때 언어 2개와 프로젝트 8개를 조합해 홈 2장과 상세 16장을 만듭니다. 새 프로젝트는 데이터 파일에 추가하고 다시 빌드하면 상세 페이지까지 생깁니다.",
+            caption: "빌드할 때 언어 2개와 프로젝트 10개를 조합해 홈 2장과 상세 20장을 만듭니다. 새 프로젝트는 데이터 파일에 추가하고 다시 빌드하면 상세 페이지까지 생깁니다.",
           },
         ],
       },
@@ -235,7 +369,7 @@ export const projects: Project[] = [
         },
       ],
       results: [
-        "언어 2개와 프로젝트 8개로 홈 2장, 상세 16장을 정적으로 생성",
+        "언어 2개와 프로젝트 10개로 홈 2장, 상세 20장을 정적으로 생성",
         "데이터 파일에 프로젝트를 추가하고 다시 빌드하면 목록과 두 언어의 상세 페이지까지 자동 반영",
         "재디자인 이전 측정 기준 Lighthouse Performance 96점(Desktop), Accessibility 100점, SEO 100점",
       ],

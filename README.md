@@ -1,14 +1,13 @@
 # 🎨 개인 포트폴리오 웹사이트
 
 > **Next.js 15와 최신 웹 기술 스택으로 제작한 현대적이고 인터랙티브한 포트폴리오 웹사이트**
-> 다국어 지원, 3D 인터랙션, 다크모드를 갖춘 반응형 웹 애플리케이션
+> 다국어 지원, 정적 페이지 생성, 다크모드를 갖춘 반응형 웹 애플리케이션
 
 [![Live Demo](https://img.shields.io/badge/🌐_Live_Demo-hjh--portfolio.vercel.app-4CAF50?style=flat-square)](https://hjh-portfolio.vercel.app/)
 [![Next.js](https://img.shields.io/badge/Next.js-15.5-000000?style=flat-square&logo=next.js&logoColor=white)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.1-61DAFB?style=flat-square&logo=react&logoColor=black)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.0-06B6D4?style=flat-square&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Three.js](https://img.shields.io/badge/Three.js-0.181-000000?style=flat-square&logo=three.js&logoColor=white)](https://threejs.org/)
 [![Vercel](https://img.shields.io/badge/Deployed_on-Vercel-000000?style=flat-square&logo=vercel&logoColor=white)](https://vercel.com/)
 
 ---
@@ -23,7 +22,7 @@ Next.js 15의 App Router와 React 19의 최신 기능을 활용하여 **성능 �
 
 - **🌐 다국어 지원**: 한국어/영어 자동 감지 및 전환 (`next-intl`)
 - **🎨 테마 시스템**: 라이트/다크 모드 실시간 전환 (`next-themes`)
-- **🖼️ 3D 인터랙션**: Three.js 기반 반응형 3D 애니메이션
+- **🧭 다이어그램**: 프로젝트별 아키텍처, 구조, 흐름도와 설명 제공
 - **📱 완벽한 반응형**: 모바일/태블릿/데스크톱 최적화
 - **🔍 프로젝트 필터링**: 카테고리별 실시간 필터링 기능
 - **💼 경력 및 교육 섹션**: 인턴 경력, 학력, 자격증 정보 제공
@@ -52,8 +51,7 @@ Next.js 15의 App Router와 React 19의 최신 기능을 활용하여 **성능 �
 ### 기술적 도전
 
 - **SSR/SSG 최적 조합**: 서버 컴포넌트와 클라이언트 컴포넌트 경계 설정
-- **Three.js SSR 에러 해결**: `use client` 디렉티브와 하이드레이션 최적화
-- **다크모드 FOUC 방지**: 블로킹 스크립트로 깜빡임 현상 제거
+- **다크모드 FOUC 방지**: `next-themes`로 깜빡임 현상 제거
 - **Vercel 빌드 최적화**: 의존성 최적화로 빌드 시간 45% 단축 (52초 → 29초)
 - **모바일 성능 최적화**: Lighthouse 모바일 점수 91점 달성
 
@@ -63,18 +61,17 @@ Next.js 15의 App Router와 React 19의 최신 기능을 활용하여 **성능 �
 
 ### 1. 🌐 다국어 지원 (Internationalization)
 - 한국어/영어 자동 감지 및 전환 (`next-intl` v4.5)
-- 동적 라우팅 `[locale]`로 SEO 친화적 URL (`/ko`, `/en`)
+- 동적 라우팅 `[locale]`로 SEO 친화적 URL (한국어는 접두사 없음, 영어는 `/en`)
 - JSON 기반 번역 파일로 콘텐츠 중앙 관리
 
 ### 2. 🎨 테마 시스템 (Light/Dark Mode)
-- 시스템 환경 설정 자동 감지
+- 기본값은 라이트 모드, 헤더 버튼으로 전환
 - 로컬 스토리지 저장으로 새로고침 후에도 설정 유지
 - 깜빡임 없는 테마 전환 (FOUC 방지)
 
-### 3. 🖼️ 3D 인터랙티브 애니메이션
-- Three.js + React Three Fiber로 Hero Section 구현
-- 마우스 움직임에 반응하는 카메라 워크
-- 모바일 환경에서는 자동 비활성화 (성능 최적화)
+### 3. 🧭 프로젝트 다이어그램
+- 프로젝트 상세 페이지에 시스템 아키텍처, ERD, 구조·흐름도와 설명 표시
+- `next/image`로 이미지 최적화와 지연 로딩
 
 ### 4. 📱 완벽한 반응형 디자인
 - 모바일/태블릿/데스크톱 최적화 (Tailwind CSS)
@@ -98,13 +95,12 @@ Next.js 15의 App Router와 React 19의 최신 기능을 활용하여 **성능 �
 | **TypeScript** | 5.0 | 타입 안정성으로 런타임 에러 90% 감소, IDE 자동완성 지원 |
 | **Tailwind CSS** | 4.0 | 유틸리티 클래스로 개발 속도 70% 향상, CSS 번들 크기 78% 감소 |
 | **shadcn/ui** | Latest | Radix UI 기반 접근성 준수, 소스 코드 직접 수정 가능 |
-| **Three.js** | 0.181.0 | React Three Fiber로 선언적 3D 씬 작성, 60fps 유지 |
 
 ### Internationalization & Theme
 | 기술 | 버전 | 선택 이유 |
 |------|------|-----------|
 | **next-intl** | 4.5.0 | Next.js App Router 네이티브 지원, SSR/SSG 번역 가능 |
-| **next-themes** | 0.4.6 | 시스템 테마 감지, FOUC 방지, 로컬 스토리지 저장 |
+| **next-themes** | 0.4.6 | FOUC 방지, 로컬 스토리지 저장 |
 
 ### DevOps & Tools
 | 기술 | 용도 | 특징 |
@@ -140,15 +136,16 @@ portfolio/
 │   │   ├── projects-section.tsx     # 프로젝트 섹션 (카드 리스트, 필터)
 │   │   ├── tech-stack-section.tsx   # 기술 스택 섹션 (카테고리별 아이콘)
 │   │   ├── theme-provider.tsx       # 테마 컨텍스트 (next-themes 래퍼)
-│   │   ├── three-scene.tsx          # 3D 씬 (Three.js 캔버스)
+│   │   ├── section.tsx              # 공통 섹션 레이아웃
+│   │   ├── pipeline-visual.tsx      # 토닥토닥 발송 파이프라인 그림
 │   │   └── ui/                      # shadcn/ui 컴포넌트
-│   │       ├── button.tsx
-│   │       ├── card.tsx
-│   │       └── ...
+│   │       └── button.tsx
 │   │
 │   ├── data/                        # 📊 데이터 파일
+│   │   ├── image-sizes.ts           # 다이어그램 이미지 크기
+│   │   ├── profile.ts               # 프로필과 연락처
 │   │   ├── education.ts             # 경력, 학력, 자격증 데이터
-│   │   ├── projects.ts              # 프로젝트 목록 (7개 프로젝트)
+│   │   ├── projects.ts              # 프로젝트 목록 (10개 프로젝트)
 │   │   └── tech-stack.ts            # 기술 스택 목록 (6개 카테고리)
 │   │
 │   ├── i18n/                        # 🌍 국제화 설정
@@ -168,14 +165,13 @@ portfolio/
 │   └── ko.json                      # 한국어 번역
 │
 ├── public/                          # 🖼️ 정적 자산
-│   ├── file.svg
-│   ├── globe.svg
-│   └── ...
+│   ├── images/projects/             # 프로젝트 다이어그램
+│   └── resume.pdf                   # 이력서
 │
 ├── components.json                  # shadcn/ui 설정
 ├── next.config.ts                   # Next.js 설정 (next-intl 플러그인)
 ├── tsconfig.json                    # TypeScript 설정
-├── tailwind.config.ts               # Tailwind CSS 설정
+├── postcss.config.mjs               # Tailwind CSS v4 (PostCSS) 설정
 └── package.json                     # 의존성 관리
 ```
 
@@ -224,9 +220,9 @@ npm run dev
 ```
 
 서버가 시작되면 브라우저에서 접속하세요:
-- 🌐 **한국어**: http://localhost:3000/ko
+- 🌐 **한국어**: http://localhost:3000
 - 🌐 **영어**: http://localhost:3000/en
-- 🌐 **자동 감지**: http://localhost:3000 (브라우저 언어 설정 기반 리다이렉트)
+- 🌐 **자동 감지**: 접두사 없는 주소는 쿠키와 브라우저 언어를 보고 영어 사용자를 `/en`으로 이동
 
 #### 4️⃣ 프로덕션 빌드 테스트
 
@@ -243,7 +239,7 @@ npm start
 ✓ Compiled successfully
 ✓ Linting and checking validity of types
 ✓ Collecting page data
-✓ Generating static pages (4/4)
+✓ Generating static pages (26/26)
 ```
 
 #### 5️⃣ 코드 품질 검사
@@ -264,8 +260,11 @@ npm run lint
 ```typescript
 export const projects: Project[] = [
   {
+    id: "project-id", // 상세 페이지 주소
     title: "프로젝트 제목",
     description: "프로젝트 설명 (2-3문장)",
+    period: "2026.01.01 - 2026.02.01",
+    team: "개인 프로젝트",
     tech: ["Next.js", "TypeScript", "Tailwind CSS"],
     github: "https://github.com/username/repo",
     demo: "https://demo-url.com",
@@ -283,7 +282,6 @@ export const projects: Project[] = [
 export const techStack: TechStack[] = [
   {
     category: "skill.backend",
-    icon: Server, // lucide-react 아이콘
     items: ["Spring Boot", "Node.js", "Python"],
   },
   // 새 카테고리 추가...
@@ -297,8 +295,8 @@ export const techStack: TechStack[] = [
 ```json
 {
   "hero": {
-    "greeting": "늘 끊임없이 배우고자 하는",
-    "name": "백엔드 개발자 황준하"
+    "name": "황준하",
+    "role": "느린 쿼리를 찾아 고치는 백엔드 개발자"
   }
 }
 ```
@@ -307,51 +305,9 @@ export const techStack: TechStack[] = [
 
 ## 🔧 트러블슈팅 및 해결 과정
 
-### 1️⃣ **문제: Three.js SSR 에러**
+> 재디자인 이전 버전에서 겪은 문제 기록으로, 예시 코드는 현재 코드와 다를 수 있습니다.
 
-#### 상황
-```
-Error: WebGL not supported
-ReferenceError: window is not defined
-```
-- Next.js 서버 사이드 렌더링 환경에서 Three.js의 `window` 객체 참조 에러
-- 빌드 단계에서 지속적인 실패
-
-#### 원인 분석
-- Three.js는 클라이언트 환경(브라우저)에서만 작동
-- Next.js App Router의 서버 컴포넌트에서 3D 캔버스 렌더링 시도
-- `react-three-fiber`가 SSR 환경을 자동 감지하지 못함
-
-#### 해결 방법
-```typescript
-// src/components/three-scene.tsx
-'use client' // 🔑 클라이언트 컴포넌트로 명시
-
-import { Canvas } from '@react-three/fiber'
-import { useEffect, useState } from 'react'
-
-export function ThreeScene() {
-  const [mounted, setMounted] = useState(false)
-
-  // 클라이언트 환경에서만 렌더링
-  useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  if (!mounted) return null // SSR 시 null 반환
-
-  return <Canvas>...</Canvas>
-}
-```
-
-#### 학습 내용
-- Next.js 13+ App Router의 서버/클라이언트 컴포넌트 경계 이해
-- 하이드레이션 미스매치 방지를 위한 `useEffect` 패턴 습득
-- SSR 호환 라이브러리 선택 시 고려사항 학습
-
----
-
-### 2️⃣ **문제: 다국어 미들웨어 무한 리다이렉트**
+### 1️⃣ **문제: 다국어 미들웨어 무한 리다이렉트**
 
 #### 상황
 ```
@@ -391,7 +347,7 @@ export const config = {
 
 ---
 
-### 3️⃣ **문제: Tailwind CSS 다크모드 깜빡임**
+### 2️⃣ **문제: Tailwind CSS 다크모드 깜빡임**
 
 #### 상황
 - 페이지 로드 시 짧은 순간 라이트 모드로 표시 후 다크모드로 전환
@@ -456,7 +412,7 @@ export const config = {
 
 ---
 
-### 4️⃣ **문제: Vercel 배포 시 빌드 시간 초과**
+### 3️⃣ **문제: Vercel 배포 시 빌드 시간 초과**
 
 #### 상황
 ```
@@ -522,81 +478,11 @@ const nextConfig = {
 
 ---
 
-### 5️⃣ **문제: 모바일 환경에서 3D 씬 성능 저하**
-
-#### 상황
-- iPhone SE (2세대)에서 프레임 드롭 발생 (60fps → 25fps)
-- 안드로이드 저사양 기기에서 페이지 로딩 지연
-- 3D 메시 렌더링 시 배터리 소모 급증
-
-#### 원인 분석
-- Three.js 기본 설정이 데스크톱 GPU 기준
-- 모바일 디바이스의 제한된 WebGL 성능
-- 불필요한 고해상도 텍스처 및 후처리 효과
-
-#### 해결 방법
-
-1. **디바이스 감지 및 조건부 렌더링**
-```typescript
-// src/components/three-scene.tsx
-'use client'
-
-import { useEffect, useState } from 'react'
-
-export function ThreeScene() {
-  const [isMobile, setIsMobile] = useState(false)
-
-  useEffect(() => {
-    setIsMobile(window.innerWidth < 768)
-  }, [])
-
-  if (isMobile) {
-    return null // 모바일에서는 3D 씬 숨김 (대안: 정적 이미지)
-  }
-
-  return <Canvas>...</Canvas>
-}
-```
-
-2. **성능 프로파일 설정**
-```typescript
-<Canvas
-  dpr={[1, 2]} // 픽셀 비율 제한 (Retina 디스플레이 대응)
-  performance={{ min: 0.5 }} // 프레임 드롭 시 자동 품질 저하
-  gl={{ antialias: false }} // 안티앨리어싱 비활성화 (성능 우선)
->
-```
-
-3. **지오메트리 최적화**
-```typescript
-<mesh>
-  <boxGeometry args={[1, 1, 1]} /> 
-  {/* ✅ 간단한 지오메트리 사용 */}
-  
-  <meshStandardMaterial 
-    color="#4CAF50"
-    roughness={0.7}
-    metalness={0.3}
-  />
-  {/* ❌ 복잡한 쉐이더나 PBR 재질 지양 */}
-</mesh>
-```
-
-#### 결과
-- **데스크톱**: 60fps 유지 (변경 없음)
-- **모바일**: 3D 씬 비활성화로 초기 로딩 속도 **2.8초 개선**
-- Lighthouse 모바일 성능 점수: 73 → **91점**
-
-#### 학습 내용
-- 프로그레시브 인핸스먼트(Progressive Enhancement) 개념 적용
-- 모바일 우선 성능 최적화 전략
-- Three.js 성능 프로파일링 및 최적화 기법
-
----
-
 ## 🎓 배운 점 및 성장
 
 ### 📊 정량적 성과
+
+> 아래 수치는 재디자인 이전 버전에서 측정한 값입니다.
 
 #### **성능 지표 (Lighthouse)**
 
@@ -736,7 +622,6 @@ function filterProjects<T extends Project>(
 
 - Next.js App Router의 서버/클라이언트 컴포넌트 전략
 - 다국어 지원 구현 과정 및 SEO 최적화
-- Three.js 성능 최적화 및 모바일 대응
 - TypeScript 타입 시스템 활용 사례
 - Vercel 배포 자동화 및 CI/CD 파이프라인
 - 트러블슈팅 상세 과정 및 학습 내용
@@ -758,7 +643,6 @@ function filterProjects<T extends Project>(
 - **React**: MIT License
 - **Tailwind CSS**: MIT License
 - **shadcn/ui**: MIT License
-- **Three.js**: MIT License
 
 ---
 
