@@ -39,6 +39,14 @@ export const imageSizes: Record<string, { width: number; height: number }> = {
   "/images/projects/todak-magic-link-login.png": { width: 2560, height: 1386 },
   "/images/projects/todak-subscriber-states.png": { width: 2560, height: 834 },
   "/images/projects/todak-token-refresh.png": { width: 2160, height: 1514 },
+  "/images/projects/youtube-ai-workflow.png": { width: 2560, height: 1218 },
+  "/images/projects/youtube-architecture.png": { width: 2656, height: 1826 },
+  "/images/projects/youtube-auth-flow.png": { width: 2560, height: 1514 },
+  "/images/projects/youtube-backend-structure.png": { width: 2560, height: 1074 },
+  "/images/projects/youtube-erd.png": { width: 2560, height: 1682 },
+  "/images/projects/youtube-frontend-structure.png": { width: 2560, height: 1202 },
+  "/images/projects/youtube-video-upload.png": { width: 2560, height: 1578 },
+  "/images/projects/youtube-watch-flow.png": { width: 2560, height: 1266 },
 }
 
 export const sizeOf = (src: string) => imageSizes[src] ?? { width: 1600, height: 900 }
