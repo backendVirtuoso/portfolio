@@ -14,16 +14,49 @@ export const projects: Project[] = [
     details: {
       service: "매일 07:00/19:00에 위로·응원·격려·축하 등 6개 카테고리 글귀를 이메일로 발송하는 구독 서비스. Claude AI 커스텀 글귀 생성과 관리자 대시보드 포함",
       highlights: [
-        "Spring Batch + Kafka(6파티션, Concurrency 3)로 ACTIVE 구독자 100명씩 청크 처리 후 이메일 비동기 발송 파이프라인 구축",
-        "Passwordless Magic Link 인증 — 비밀번호 없이 이메일 링크 15분 유효 토큰으로 로그인, JWT 7일 유효기간 발급",
+        "Spring Batch + Kafka(6파티션, Concurrency 3)로 인증을 마친 ACTIVE 구독자를 100명씩 청크 처리하는 이메일 비동기 발송 파이프라인 구축",
+        "Passwordless Magic Link 인증: 15분 유효한 일회용 링크로 로그인하고, 30분 Access 토큰과 7일 Refresh 토큰(HttpOnly 쿠키)을 발급",
         "Claude API(claude-haiku-4-5-20251001)로 상황 설명 + 카테고리 입력 시 맞춤 글귀 AI 생성 기능 구현",
-        "오늘의 글귀 Redis 캐싱(12h TTL)으로 DB 부하 감소, 구독자 이메일 인증 토큰도 Redis 관리",
+        "Axios 인터셉터로 401 응답 시 Access 토큰을 자동 갱신하고, 갱신 중 들어온 동시 요청은 대기열에 모아 새 토큰으로 재전송",
+        "글귀 선택 결과를 Redis에 캐싱(12h TTL)하고, Refresh 토큰도 Redis에 저장해 갱신할 때마다 새 값으로 교체",
         "Flyway 마이그레이션으로 스키마 버전 관리(V1~V8), Docker Compose로 MySQL/Redis/Kafka 로컬 환경 원클릭 구성",
         "Recharts 기반 관리자 대시보드 — 구독자 수/발송 횟수 통계 차트, 구독자 목록·발송 이력 페이지네이션 테이블",
       ],
       images: {
-        erd: "/images/projects/todak-erd.jpg",
-        architecture: "/images/projects/todak-architecture.jpg",
+        erd: "/images/projects/todak-erd.png",
+        architecture: "/images/projects/todak-architecture.png",
+        extra: [
+          {
+            title: "백엔드 구조",
+            src: "/images/projects/todak-backend-structure.png",
+            caption: "도메인(auth, quote, subscriber, admin)마다 controller, service, repository를 두고, 외부 시스템 연동은 infra 패키지로 모았습니다. 배치와 Kafka 컨슈머는 HTTP와 다른 진입점입니다.",
+          },
+          {
+            title: "프론트엔드 구조",
+            src: "/images/projects/todak-frontend-structure.png",
+            caption: "화면은 App Router 페이지로 나누고 로그인 상태는 AuthContext 한 곳에서 관리합니다. 일반 API는 401이 오면 토큰을 갱신해 다시 보내고, 관리자 API는 토큰만 붙입니다.",
+          },
+          {
+            title: "정기 이메일 발송 파이프라인",
+            src: "/images/projects/todak-email-pipeline.png",
+            caption: "배치는 메일을 직접 보내지 않고 메시지만 발행합니다. 컨슈머 3개가 나눠 보내고, 실패하면 1초 간격으로 3번 더 시도한 뒤 DLQ 토픽으로 옮깁니다.",
+          },
+          {
+            title: "매직 링크 로그인",
+            src: "/images/projects/todak-magic-link-login.png",
+            caption: "링크 토큰은 MySQL에 15분 유효로 저장하고 한 번만 쓸 수 있습니다. 로그인하면 30분짜리 Access 토큰과 7일짜리 Refresh 쿠키를 받습니다.",
+          },
+          {
+            title: "Access 토큰 자동 갱신",
+            src: "/images/projects/todak-token-refresh.png",
+            caption: "API가 401을 돌려주면 Axios 인터셉터가 Refresh 쿠키로 갱신하고 원래 요청을 다시 보냅니다. Refresh 토큰은 Redis에 저장한 값과 비교하고, 갱신할 때마다 새 값으로 바꿉니다.",
+          },
+          {
+            title: "구독자 상태",
+            src: "/images/projects/todak-subscriber-states.png",
+            caption: "구독 신청 후 이메일 인증을 마쳐야 발송 대상이 됩니다. 이미 있는 이메일로 다시 신청하면 409로 거절합니다. PAUSED는 enum에만 있고 아직 전이 코드가 없습니다.",
+          },
+        ],
       },
       problems: [
         {
@@ -46,24 +79,25 @@ export const projects: Project[] = [
           title: "Kafka 메시지 큐로 이메일 발송 파이프라인 분리",
           details: [
             "Spring Batch가 ongi.email.send 토픽에 발행, KafkaEmailConsumer(Concurrency 3)가 병렬 소비",
-            "6파티션으로 처리량 확장, 소비 실패 시 Kafka 재처리로 발송 안정성 확보",
-            "SendHistory 테이블에 발송 이력 기록으로 재발송·모니터링 가능",
+            "subscriberId를 키로 6파티션에 분산하고, 발송 실패 시 1초 간격으로 3회 재시도 후 DLQ 토픽으로 격리",
+            "시도마다 tb_send_history에 SUCCESS/FAILED와 오류 메시지를 기록해 발송 현황을 추적",
           ],
         },
         {
-          title: "Magic Link + JWT Stateless 인증 구현",
+          title: "Magic Link + Access/Refresh 토큰 인증 구현",
           details: [
-            "이메일 요청 시 15분 유효 UUID 토큰 생성 → Redis 저장 → 이메일 링크 발송",
-            "링크 클릭 시 Redis 토큰 검증 후 JWT(7일) 발급, 이후 Bearer 토큰으로 Stateless 인증",
+            "ACTIVE 구독자인지 확인 → 15분 유효 토큰을 MySQL에 저장 → 링크 메일을 @Async로 발송",
+            "링크 클릭 시 만료·사용 여부를 확인하고 used_at을 기록해 재사용을 막은 뒤, Access 토큰(30분)과 Refresh 쿠키(7일)를 발급",
+            "Refresh 토큰은 Redis 저장값과 일치할 때만 갱신하고, 갱신할 때마다 새 토큰으로 교체(Rotation)",
             "Spring Security FilterChain에 JwtAuthFilter 추가, ADMIN 역할 분리",
           ],
         },
       ],
       results: [
-        "Spring Batch + Kafka 파이프라인으로 대량 이메일 발송 안정성 확보 및 스케일아웃 가능 구조 완성",
+        "배치(발행)와 컨슈머(발송)를 분리하고 재시도·DLQ를 두어, 한 건의 실패가 전체 발송을 멈추지 않는 구조 완성",
         "Magic Link Passwordless 인증으로 회원가입·로그인 마찰 최소화",
         "Claude AI 글귀 생성으로 서비스 차별화 — 상황 맞춤 위로·격려 메시지 생성",
-        "Flyway + Docker Compose로 로컬 환경 재현성 확보, 팀원 온보딩 시간 단축",
+        "Flyway + Docker Compose로 로컬 환경 재현성 확보",
       ],
     },
   },
@@ -131,77 +165,79 @@ export const projects: Project[] = [
   {
     id: "portfolio-website",
     title: "개인 포트폴리오 웹 사이트 구축",
-    description: "Next.js 15와 React 19 기반의 개인 포트폴리오 웹사이트로, Three.js 3D 인터랙션과 next-intl 다국어 지원, Vercel 자동 배포를 포함한 모던 스택으로 구성되었습니다.",
+    description: "Next.js 15와 React 19 기반의 개인 포트폴리오 웹사이트로, next-intl 다국어 지원과 정적 페이지 생성, Vercel 배포로 구성했습니다. 별도 백엔드 없이 저장소 안의 데이터 파일로 콘텐츠를 관리합니다.",
     period: "2025.11.04 - 2025.11.23",
     team: "개인 프로젝트",
-    tech: ["Next.js 15.5", "React 19", "TypeScript", "Three.js", "Tailwind CSS", "shadcn/ui", "next-intl", "Vercel"],
+    tech: ["Next.js 15.5", "React 19", "TypeScript", "Tailwind CSS", "shadcn/ui", "next-intl", "Vercel"],
     github: "https://github.com/backendVirtuoso/portfolio",
     demo: "https://hjh-portfolio.vercel.app/",
     category: "personal",
     details: {
-      service: "개인 포트폴리오를 효과적으로 전달하기 위한 인터랙티브 웹 사이트 개발",
+      service: "프로젝트와 경력을 소개하는 개인 포트폴리오 웹 사이트. 화면 문구를 한국어와 영어로 제공",
       highlights: [
-        "Three.js 3D 씬의 SSR Hydration Mismatch를 Client Component 분리와 useMemo 기반 파티클 캐싱으로 해결하여 7,000개 별과 200개 파티클의 3D 배경을 안정적으로 렌더링",
-        "next-intl의 서버 사이드 메시지 로딩과 Middleware 기반 locale 자동 감지를 적용하여 한/영 다국어와 SSG가 공존하는 라우팅 체계를 구축",
-        "Set 기반 상태 관리와 event.stopPropagation()을 활용하여 프로젝트 카드의 필터링, 페이지네이션, 확장/접기 간 이벤트 충돌을 해결",
-        "generateStaticParams()와 generateMetadata()를 활용한 프로젝트 상세 페이지 SSG 및 동적 메타데이터 생성을 구현",
-        "Vercel 배포 파이프라인과 Analytics/Speed Insights를 통합하여 Lighthouse Performance 96점(Desktop), Accessibility 100점, SEO 100점을 달성",
+        "언어 2개와 프로젝트 데이터를 조합해 홈과 프로젝트 상세 페이지를 빌드 시점에 모두 생성(generateStaticParams)",
+        "next-intl 미들웨어로 쿠키와 브라우저 언어를 판단하고, 한국어는 접두사 없이 영어만 /en을 붙이는 as-needed 라우팅 적용",
+        "프로젝트·경력 내용은 TypeScript 데이터 파일로, 화면 문구는 메시지 JSON으로 분리해 컴포넌트 수정 없이 콘텐츠 갱신",
+        "generateMetadata()로 프로젝트마다 제목과 설명 메타데이터 생성",
+        "Vercel 배포에 Analytics와 Speed Insights를 연동해 방문과 성능을 측정",
       ],
       images: {
-        architecture: "/images/projects/portfolio-nextjs-architecture.jpg",
+        architecture: "/images/projects/portfolio-architecture.png",
+        extra: [
+          {
+            title: "앱 구조",
+            src: "/images/projects/portfolio-app-structure.png",
+            caption: "언어 라우트 아래에 홈과 프로젝트 상세가 있습니다. 화면은 섹션 컴포넌트로 나누고, 프로젝트와 경력 내용은 데이터 파일에, 화면 문구는 메시지 JSON에 분리했습니다.",
+          },
+          {
+            title: "다국어 요청 처리 흐름",
+            src: "/images/projects/portfolio-locale-request-flow.png",
+            caption: "한국어는 주소에 접두사를 붙이지 않고 영어만 /en을 붙입니다. 접두사가 없으면 쿠키와 브라우저 언어로 판단해 영어 사용자를 /en으로 보냅니다.",
+          },
+          {
+            title: "정적 페이지 생성 흐름",
+            src: "/images/projects/portfolio-static-generation-flow.png",
+            caption: "빌드할 때 언어 2개와 프로젝트 8개를 조합해 홈 2장과 상세 16장을 만듭니다. 새 프로젝트는 데이터 파일에 추가하고 다시 빌드하면 상세 페이지까지 생깁니다.",
+          },
+        ],
       },
       problems: [
         {
-          title: "Three.js 3D 씬의 SSR Hydration Mismatch",
-          details: [
-            "Next.js SSR 환경에서 Three.js가 window 객체에 접근하여 런타임 에러 발생",
-            "'use client'만 추가하면 서버/클라이언트 렌더링 결과 불일치로 Hydration Mismatch 추가 에러 유발",
-          ],
-        },
-        {
           title: "다국어 라우팅과 SSG 공존 문제",
           details: [
-            "클라이언트 사이드 i18n 솔루션(react-i18next)은 번들 크기 증가 불가피",
-            "서버 컴포넌트 기반 다국어 처리와 정적 생성(SSG)의 동시 구현 필요",
+            "요청 정보로 언어를 판단하면 페이지가 동적 렌더링으로 바뀌어 정적 생성이 어려워짐",
+            "언어마다 주소를 나누면서도 기본 언어인 한국어 주소는 짧게 유지해야 함",
           ],
         },
         {
-          title: "프로젝트 카드 UI 이벤트 충돌",
+          title: "콘텐츠와 화면 코드의 결합",
           details: [
-            "필터링, 페이지네이션, 카드 확장/접기 간 이벤트 버블링으로 의도치 않은 동작 발생",
-            "복합 상태 관리의 복잡도 증가",
+            "프로젝트를 추가할 때마다 컴포넌트와 라우트를 함께 고치면 누락이 생기기 쉬움",
+            "화면 문구를 두 언어로 일관되게 관리할 기준이 필요",
           ],
         },
       ],
       solutions: [
         {
-          title: "Client Component 분리 + useMemo 기반 파티클 캐싱",
+          title: "next-intl 미들웨어와 언어별 정적 생성 결합",
           details: [
-            "'use client' + useEffect 마운트 감지로 Three.js 초기화 시점 제어",
-            "useMemo로 7,000개 별과 200개 파티클 데이터를 캐싱하여 리렌더링 방지",
-            "모바일 환경에서는 3D 씬을 비활성화하여 성능 최적화",
+            "언어 결정은 미들웨어에 맡기고, 레이아웃과 페이지에서는 setRequestLocale로 언어를 고정해 정적 렌더링 유지",
+            "layout의 generateStaticParams가 언어를, 상세 페이지의 generateStaticParams가 프로젝트를 만들어 조합",
+            "localePrefix: as-needed로 /ko 요청은 접두사 없는 주소로 보내고, 한국어는 rewrite로 주소 유지",
           ],
         },
         {
-          title: "next-intl 서버 사이드 메시지 로딩 + Middleware locale 감지",
+          title: "데이터 파일과 메시지 JSON으로 콘텐츠 분리",
           details: [
-            "서버 컴포넌트에서 번역 처리하여 클라이언트 번들에서 번역 파일 완전 제거",
-            "Middleware 기반 Accept-Language 헤더 자동 감지로 /ko, /en SEO 친화적 URL 구현",
-          ],
-        },
-        {
-          title: "Set 기반 상태 관리 + event.stopPropagation()",
-          details: [
-            "Set 자료구조로 확장/접기 상태를 효율적으로 관리",
-            "event.stopPropagation()으로 카드 내부 이벤트와 외부 이벤트를 격리",
+            "프로젝트·경력·기술 스택을 src/data의 TypeScript 파일에서 관리",
+            "화면 문구는 ko.json과 en.json에 나눠 두고 request.ts에서 언어에 맞는 파일만 로딩",
           ],
         },
       ],
       results: [
-        "Lighthouse Performance 96점(Desktop), Accessibility 100점, SEO 100점 달성",
-        "7,000개 별과 200개 파티클의 3D 배경 안정 렌더링 (데스크탑 60fps)",
-        "한/영 다국어와 SSG가 공존하는 라우팅 체계 구축",
-        "generateStaticParams() + generateMetadata()로 프로젝트 상세 페이지 SSG 및 동적 메타데이터 생성",
+        "언어 2개와 프로젝트 8개로 홈 2장, 상세 16장을 정적으로 생성",
+        "데이터 파일에 프로젝트를 추가하고 다시 빌드하면 목록과 두 언어의 상세 페이지까지 자동 반영",
+        "재디자인 이전 측정 기준 Lighthouse Performance 96점(Desktop), Accessibility 100점, SEO 100점",
       ],
     },
   },

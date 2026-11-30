@@ -69,7 +69,7 @@ function Steps({ items }: { items: Array<{ title: string; details: string[] }> }
   )
 }
 
-function Diagram({ src, alt, label }: { src: string; alt: string; label: string }) {
+function Diagram({ src, alt, label, caption }: { src: string; alt: string; label: string; caption?: string }) {
   const { width, height } = sizeOf(src)
   return (
     <figure>
@@ -77,6 +77,7 @@ function Diagram({ src, alt, label }: { src: string; alt: string; label: string 
       <div className="overflow-hidden rounded-xl border border-border bg-white p-3 md:p-5">
         <Image src={src} alt={alt} width={width} height={height} sizes="(min-width: 1152px) 1104px, 100vw" className="h-auto w-full" />
       </div>
+      {caption && <figcaption className="mt-3 text-[15px] leading-[1.75] text-body">{caption}</figcaption>}
     </figure>
   )
 }
@@ -164,13 +165,16 @@ export default async function ProjectDetailPage({ params }: ProjectDetailPagePro
           </Block>
         )}
 
-        {images && (images.architecture || images.erd) && (
+        {images && (images.architecture || images.erd || (images.extra && images.extra.length > 0)) && (
           <section className="space-y-10 border-t border-border py-12">
             <h2 className="text-xl font-medium tracking-[-0.01em] text-foreground">{t("detail.diagrams")}</h2>
             {images.architecture && (
               <Diagram src={images.architecture} alt={`${project.title} ${t("detail.architecture")}`} label={t("detail.architecture")} />
             )}
             {images.erd && <Diagram src={images.erd} alt={`${project.title} ${t("detail.erd")}`} label={t("detail.erd")} />}
+            {images.extra?.map((item) => (
+              <Diagram key={item.src} src={item.src} alt={`${project.title} ${item.title}`} label={item.title} caption={item.caption} />
+            ))}
           </section>
         )}
 

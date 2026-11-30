@@ -20,6 +20,12 @@ export interface Project {
     images?: {
       erd?: string
       architecture?: string
+      // 구조·흐름도 등 추가 다이어그램
+      extra?: Array<{
+        title: string
+        src: string
+        caption: string
+      }>
     }
     // 문제 원인
     problems?: Array<{
